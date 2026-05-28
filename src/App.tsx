@@ -5,7 +5,7 @@ import BettingMarkets from "./components/BettingMarkets";
 import BetSlip from "./components/BetSlip";
 import SimulationModal from "./components/SimulationModal";
 import { ActiveBet, BetOption } from "./types";
-import { Info, HelpCircle, RefreshCw, Sparkles, TrendingUp, Award, CheckCircle2 } from "lucide-react";
+import { Info, HelpCircle, RefreshCw, Sparkles, TrendingUp, Award, CheckCircle2, Ticket } from "lucide-react";
 
 export default function App() {
   // Fictional account balance: initial state R$ 500.00
@@ -138,31 +138,31 @@ export default function App() {
           break;
 
         // Iguinho score line
-        case "ig_mais_75":
-          won = iguinhoScore > 7.5;
+        case "ig_mais_605":
+          won = iguinhoScore > 60.5;
           break;
-        case "ig_menos_75":
-          won = iguinhoScore < 7.5;
+        case "ig_menos_605":
+          won = iguinhoScore < 60.5;
           break;
-        case "ig_mais_105":
-          won = iguinhoScore > 10.5;
+        case "ig_mais_845":
+          won = iguinhoScore > 84.5;
           break;
-        case "ig_menos_45":
-          won = iguinhoScore < 4.5;
+        case "ig_menos_365":
+          won = iguinhoScore < 36.5;
           break;
 
         // Nicolau score line
-        case "nic_mais_85":
-          won = nicolauScore > 8.5;
+        case "nic_mais_685":
+          won = nicolauScore > 68.5;
           break;
-        case "nic_menos_85":
-          won = nicolauScore < 8.5;
+        case "nic_menos_685":
+          won = nicolauScore < 68.5;
           break;
-        case "nic_mais_115":
-          won = nicolauScore > 11.5;
+        case "nic_mais_925":
+          won = nicolauScore > 92.5;
           break;
-        case "nic_menos_55":
-          won = nicolauScore < 5.5;
+        case "nic_menos_445":
+          won = nicolauScore < 44.5;
           break;
 
         // Handicap line
@@ -193,7 +193,7 @@ export default function App() {
           won = specialFlags.expelled;
           break;
         case "esp_gabarito_iguinho":
-          won = iguinhoScore === 15;
+          won = iguinhoScore === 120;
           break;
         case "esp_zero_nicolau":
           won = nicolauScore === 0;
@@ -222,8 +222,12 @@ export default function App() {
   const flatSelectedMap: { [marketId: string]: string } = {};
   Object.keys(selectedSelections).forEach((marketId) => {
     flatSelectedMap[marketId] = selectedSelections[marketId].option.id;
-  });  return (
-    <div id="root-app" className="min-h-screen bg-[#0b0e11] text-slate-100 flex flex-col font-mono selection:bg-yellow-500 selection:text-black">
+  });
+
+  const [isMobileSlipOpen, setIsMobileSlipOpen] = useState(false);
+
+  return (
+    <div id="root-app" className="min-h-screen bg-[#0b0e11] text-slate-100 flex flex-col font-mono selection:bg-[#ff5400] selection:text-white">
       
       {/* Dynamic Header */}
       <Header
@@ -237,21 +241,21 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto p-3.5 space-y-4">
         
         {/* Banner Hero Mock */}
-        <div className="relative rounded bg-[#1a1d23] border border-slate-800 p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div className="relative rounded bg-[#121b26] border border-slate-800 p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff5400]/5 blur-[120px] rounded-full pointer-events-none"></div>
 
           <div className="space-y-2 z-10 text-center md:text-left max-w-xl">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
-              <span className="text-[9px] bg-yellow-500/10 text-yellow-500 font-black px-2 py-0.5 rounded border border-yellow-500/20 tracking-wider uppercase">
+              <span className="text-[9px] bg-[#ff5400]/10 text-[#ff5400] font-black px-2 py-0.5 rounded border border-[#ff5400]/20 tracking-wider uppercase">
                 👑 Super Desafio
               </span>
-              <span className="text-[9px] bg-yellow-500/10 text-yellow-500 font-black px-2 py-0.5 rounded border border-yellow-500/20 tracking-wider uppercase">
+              <span className="text-[9px] bg-[#ff5400]/10 text-[#ff5400] font-black px-2 py-0.5 rounded border border-[#ff5400]/20 tracking-wider uppercase">
                 PIX Grátis e Ilimitado
               </span>
             </div>
             <h1 className="text-xl md:text-2xl font-black text-white tracking-tight leading-none uppercase">
               A Provona de Férias: <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-650 font-black">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5400] to-[#ff7a22] font-black">
                 Iguinho do Job 69 x Nicolau Galalau
               </span>
             </h1>
@@ -263,8 +267,8 @@ export default function App() {
           <div className="flex flex-col items-center gap-2.5 shrink-0 z-10 w-full md:w-auto bg-[#0b0e11] p-3.5 rounded border border-slate-800 font-mono">
             <span className="text-[9px] text-slate-500 uppercase tracking-widest font-black">Sessão Simulada Ativa</span>
             
-            <div className="flex items-center gap-1.5 bg-[#1a1d23] border border-slate-800 px-3 py-1 rounded text-[10px] font-black text-yellow-500">
-              <TrendingUp className="h-3.5 w-3.5 text-yellow-500" />
+            <div className="flex items-center gap-1.5 bg-[#121b26] border border-slate-800 px-3 py-1 rounded text-[10px] font-black text-[#ff5400]">
+              <TrendingUp className="h-3.5 w-3.5 text-[#ff5400]" />
               <span>Multiplicadores Turbinados</span>
             </div>
             
@@ -273,7 +277,7 @@ export default function App() {
                  setIsSimulating(true);
                  setShowSimulationModal(true);
                }}
-               className="w-full text-center px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-[#0b0e11] font-black text-xs uppercase rounded transition shadow-lg shadow-yellow-500/10 active:scale-95"
+               className="w-full text-center px-4 py-2 bg-[#ff5400] hover:bg-[#ff6a1a] text-white font-black text-xs uppercase rounded transition shadow-lg shadow-[#ff5400]/10 cursor-pointer active:scale-95"
             >
               Simular Resultado ⚡
             </button>
@@ -294,7 +298,7 @@ export default function App() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-1.5 h-3 bg-yellow-500 rounded-full"></span>
+                    <span className="w-1.5 h-3 bg-[#ff5400] rounded-full"></span>
                     Mercados Disponíveis para Palpite
                   </h2>
                   <p className="text-[10px] text-slate-500">
@@ -311,23 +315,23 @@ export default function App() {
             </div>
 
             {/* How It Works Guide and FAQ section */}
-            <div className="bg-[#1a1d23] border border-slate-800 rounded p-4 space-y-3">
-              <h3 className="text-[10px] font-black uppercase font-mono tracking-wider text-yellow-500 flex items-center gap-1.5 border-b border-slate-850 pb-2">
+            <div className="bg-[#121b26] border border-slate-800 rounded p-4 space-y-3">
+              <h3 className="text-[10px] font-black uppercase font-mono tracking-wider text-[#ff5400] flex items-center gap-1.5 border-b border-slate-850 pb-2">
                 <HelpCircle className="h-4 w-4" />
                 Regulamento Oficial da Provona - Os CabrasBet
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[10px] text-slate-400 font-mono leading-relaxed">
                 <div className="space-y-2">
                   <p>
-                    <span className="font-black text-slate-200">1. O EXAME:</span> Consiste em 15 questões marcadas em sala de prova supervisionada. Cada acerto individual soma um ponto líquido ao concorrente.
+                    <span className="font-black text-slate-200">1. O EXAME:</span> Consiste em 120 questões marcadas em sala de prova supervisionada. Cada acerto individual soma um ponto líquido ao concorrente.
                   </p>
                   <p>
-                    <span className="font-black text-slate-200">2. HANDICAP DE PONTOS (+/-):</span> Soma ou subtrai pontos artificiais do placar final. Um handicap de <span className="text-yellow-500 font-bold">Iguinho +1.5</span> ganha a aposta se o score do Iguinho somado a 1.5 pontos for rigorosamente maior que a pontuação total do Nicolau.
+                    <span className="font-black text-slate-200">2. HANDICAP DE PONTOS (+/-):</span> Soma ou subtrai pontos artificiais do placar final. Um handicap de <span className="text-[#ff5400] font-bold">Iguinho +1.5</span> ganha a aposta se o score do Iguinho somado a 1.5 pontos for rigorosamente maior que a pontuação total do Nicolau.
                   </p>
                 </div>
                 <div className="space-y-2">
                   <p>
-                    <span className="font-black text-slate-200">3. CASOS ESPECIAIS:</span> Flags como flagrante de cola geram nota zero catastrófica por desqualificação imediata, resolvendo a aposta de expulsão como vencedora para aquela linha.
+                    <span className="font-black text-[#ff5400] font-bold">3. CASOS ESPECIAIS:</span> Flags como flagrante de cola geram nota zero catastrófica por desqualificação imediata, resolvendo a aposta de expulsão como vencedora para aquela linha.
                   </p>
                   <p>
                     <span className="font-black text-slate-200">4. SALDO FICTÍCIO SEGURO:</span> No rodapé ou no botão depositar no cabeçalho superior, você pode recarregar grátis e sem limites. Divirta-se jogando sem risco financeiro real!
@@ -339,7 +343,7 @@ export default function App() {
           </div>
 
           {/* RIGHT: Bet Slip Container */}
-          <div className="lg:col-span-4 lg:sticky lg:top-[70px] space-y-3">
+          <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-[70px] space-y-3">
             
             <BetSlip
               selectedSelections={selectedSelections}
@@ -358,7 +362,7 @@ export default function App() {
             <div className="text-center">
               <button
                 onClick={handleResetApp}
-                className="text-[9px] font-mono text-slate-550 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition bg-[#0b0e11] px-3 py-1.5 rounded border border-slate-800"
+                className="text-[9px] font-mono text-slate-550 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition bg-[#0b0e11] px-3 py-1.5 rounded border border-slate-800 cursor-pointer"
               >
                 Resetar Dados (Reiniciar Saldo e Histórico)
               </button>
@@ -368,6 +372,66 @@ export default function App() {
 
         </div>
       </main>
+
+      {/* Mobile Sticky Floating Bet Slip Trigger */}
+      <div className="lg:hidden fixed bottom-5 right-5 z-40 flex flex-col gap-2">
+        <button
+          onClick={handleResetApp}
+          className="p-3 bg-slate-900 border border-slate-800 hover:bg-red-950 text-slate-400 hover:text-white rounded-full shadow-2xl transition flex items-center justify-center cursor-pointer"
+          title="Resetar dados"
+        >
+          <RefreshCw className="h-4 w-4" />
+        </button>
+
+        <button
+          onClick={() => setIsMobileSlipOpen(true)}
+          className="relative flex items-center justify-center gap-2 bg-[#ff5400] hover:bg-[#ff6a1a] text-white p-4 rounded-full shadow-2xl font-black font-mono uppercase tracking-wider text-xs border border-white/10 active:scale-95 transition cursor-pointer"
+        >
+          <Ticket className="h-4.5 w-4.5" />
+          {Object.keys(selectedSelections).length > 0 && (
+            <span className="absolute -top-1.5 -right-1.5 bg-white text-[#ff5400] text-[9px] min-w-5 h-5 flex items-center justify-center rounded-full font-black shadow border border-[#ff5400]">
+              {Object.keys(selectedSelections).length}
+            </span>
+          )}
+          <span>Cupom</span>
+        </button>
+      </div>
+
+      {/* Mobile Bet Slip Slide Up Drawer */}
+      {isMobileSlipOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/85 backdrop-blur-xs">
+          <div className="flex-1" onClick={() => setIsMobileSlipOpen(false)} />
+          <div className="bg-[#121b26] border-t border-slate-800 rounded-t-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between p-4 border-b border-slate-800 bg-[#0b0e11]/50">
+              <span className="text-xs font-black text-white uppercase tracking-wider font-mono">Boletim CabrasBet</span>
+              <button
+                onClick={() => setIsMobileSlipOpen(false)}
+                className="text-xs font-mono font-black text-slate-400 hover:text-white bg-slate-800 border border-slate-700 rounded px-2.5 py-1 cursor-pointer"
+              >
+                FECHAR ✕
+              </button>
+            </div>
+            <div className="p-4 overflow-y-auto">
+              <BetSlip
+                selectedSelections={selectedSelections}
+                onRemoveSelection={handleRemoveSelection}
+                onClearSelections={handleClearSelections}
+                balance={balance}
+                onPlaceBets={(b) => {
+                  handlePlaceBets(b);
+                  setTimeout(() => setIsMobileSlipOpen(false), 800);
+                }}
+                activeBets={activeBets}
+                onOpenSimulation={() => {
+                  setIsMobileSlipOpen(false);
+                  setIsSimulating(true);
+                  setShowSimulationModal(true);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Simulation Modal overlay */}
       {showSimulationModal && (
@@ -383,7 +447,7 @@ export default function App() {
 
       {/* Footer copyright */}
       <footer className="border-t border-slate-800 bg-[#0b0e11] py-4 text-center px-4 mt-auto">
-        <p className="text-[9px] text-slate-600 font-mono tracking-wider">
+        <p className="text-[9px] text-slate-605 font-mono tracking-wider">
           © {new Date().getFullYear()} OS CABRASBET ENTERTAINMENT DO BRASIL LTDA. PLATAFORMA INTEGRALMENTE FICTÍCIA E DE SIMULAÇÃO DE JOGO.
         </p>
       </footer>

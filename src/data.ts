@@ -5,7 +5,7 @@ export const COMPETITORS: { iguinho: CompetitorStats; nicolau: CompetitorStats }
     name: "Iguinho do Job",
     nickname: "Guerreiro do 69",
     avatar: "🐐",
-    iq: 92,
+    iq: 95,
     studyHours: 4, // studying? only studying life hacks
     specialAbility: "Lábia & Cola Suprema (Malandragem 99)",
     weakness: "Acorda às 14h (Prova começa às 13h)",
@@ -15,10 +15,10 @@ export const COMPETITORS: { iguinho: CompetitorStats; nicolau: CompetitorStats }
     name: "Nicolau Galalau",
     nickname: "O Cabeça do Saber",
     avatar: "🧠",
-    iq: 145,
-    studyHours: 120, // non-stop
-    specialAbility: "Teoria Sistêmica do Galalau (Lógica 95)",
-    weakness: "Crises existências com matemática básica",
+    iq: 95,
+    studyHours: 5, // gave up studying, went to sleep
+    specialAbility: "Malandragem Oculta (Tentativa de Preguiça)",
+    weakness: "Crises existenciais com matemática básica",
     historicalOdds: "Últimos desafios: 2 Vitórias consecutivas por exaustão psicológica"
   }
 };
@@ -28,7 +28,7 @@ export const INITIAL_MARKETS: BetMarket[] = [
     id: "vencedor_1x2",
     category: "Geral",
     title: "Vencedor do Confronto (Quem acerta mais?)",
-    description: "Palpite em qual dos dois cabras vai obter a maior nota líquida (mais acertos de 15 questões).",
+    description: "Palpite em qual dos dois cabras vai obter a maior nota líquida (mais acertos de 120 questões).",
     options: [
       { id: "v_iguinho", name: "Iguinho do Job 69", odds: 1.85 },
       { id: "v_empate", name: "Empate Clássico (Mesma Nota)", odds: 4.80 },
@@ -41,10 +41,10 @@ export const INITIAL_MARKETS: BetMarket[] = [
     title: "Total de Acertos - Iguinho do Job",
     description: "Aposte se a pontuação final de Iguinho será acima ou abaixo da linha estabelecida.",
     options: [
-      { id: "ig_mais_75", name: "Mais de 7.5 Acertos", odds: 1.62 },
-      { id: "ig_menos_75", name: "Menos de 7.5 Acertos", odds: 2.15 },
-      { id: "ig_mais_105", name: "Mais de 10.5 Acertos (Ultra Gênio)", odds: 3.40 },
-      { id: "ig_menos_45", name: "Menos de 4.5 Acertos (Tragédia Total)", odds: 4.50 }
+      { id: "ig_mais_605", name: "Mais de 60.5 Acertos", odds: 1.62 },
+      { id: "ig_menos_605", name: "Menos de 60.5 Acertos", odds: 2.15 },
+      { id: "ig_mais_845", name: "Mais de 84.5 Acertos (Ultra Gênio)", odds: 3.40 },
+      { id: "ig_menos_365", name: "Menos de 36.5 Acertos (Tragédia Total)", odds: 4.50 }
     ]
   },
   {
@@ -53,10 +53,10 @@ export const INITIAL_MARKETS: BetMarket[] = [
     title: "Total de Acertos - Nicolau Galalau",
     description: "Aposte se a pontuação final de Nicolau ultrapassará a barreira do saber.",
     options: [
-      { id: "nic_mais_85", name: "Mais de 8.5 Acertos", odds: 1.70 },
-      { id: "nic_menos_85", name: "Menos de 8.5 Acertos", odds: 1.98 },
-      { id: "nic_mais_115", name: "Mais de 11.5 Acertos (Devorador de Matéria)", odds: 3.10 },
-      { id: "nic_menos_55", name: "Menos de 5.5 Acertos (A caneta falhou)", odds: 2.95 }
+      { id: "nic_mais_685", name: "Mais de 68.5 Acertos", odds: 1.70 },
+      { id: "nic_menos_685", name: "Menos de 68.5 Acertos", odds: 1.98 },
+      { id: "nic_mais_925", name: "Mais de 92.5 Acertos (Devorador de Matéria)", odds: 3.10 },
+      { id: "nic_menos_445", name: "Menos de 44.5 Acertos (A caneta falhou)", odds: 2.95 }
     ]
   },
   {
@@ -81,7 +81,7 @@ export const INITIAL_MARKETS: BetMarket[] = [
       { id: "esp_primeira_nicolau", name: "Nicolau acerta a primeira questão", odds: 1.85 },
       { id: "esp_erro_nicolau_q1", name: "Nicolau erra a Questão 1 e xinga a banca", odds: 3.20 },
       { id: "esp_colar_expulso", name: "Flagrado colando com fiscais (Expulsão WO)", odds: 69.00 },
-      { id: "esp_gabarito_iguinho", name: "Iguinho gabarita (15/15 acertos no chute)", odds: 150.00 },
+      { id: "esp_gabarito_iguinho", name: "Iguinho gabarita (120/120 acertos no chute)", odds: 150.00 },
       { id: "esp_zero_nicolau", name: "Nicolau chora, anula a prova e tira 0", odds: 250.00 }
     ]
   }

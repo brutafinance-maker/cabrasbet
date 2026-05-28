@@ -87,7 +87,7 @@ export default function BetSlip({
     if (historyFilter === "resolvidas") return bet.status !== "Pendente";
     return true;
   });  return (
-    <div className="bg-[#1a1d23] border border-slate-800 rounded overflow-hidden shadow-2xl flex flex-col h-[580px]">
+    <div className="bg-[#121b26] border border-slate-800 rounded overflow-hidden shadow-2xl flex flex-col h-[580px]">
       
       {/* Upper Navigation Tabs */}
       <div className="grid grid-cols-2 border-b border-slate-800 bg-[#0b0e11]/50">
@@ -95,7 +95,7 @@ export default function BetSlip({
           onClick={() => setActiveTab("boletim")}
           className={`py-3 text-xs font-black font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 border-b-2 ${
             activeTab === "boletim"
-              ? "text-yellow-450 border-yellow-500 bg-[#1a1d23]"
+              ? "text-[#ff5400] border-[#ff5400] bg-[#121b26]"
               : "text-slate-400 border-transparent hover:text-slate-200"
           }`}
         >
@@ -106,7 +106,7 @@ export default function BetSlip({
           onClick={() => setActiveTab("minhas_apostas")}
           className={`py-3 text-xs font-black font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 border-b-2 ${
             activeTab === "minhas_apostas"
-              ? "text-yellow-450 border-yellow-500 bg-[#1a1d23]"
+              ? "text-[#ff5400] border-[#ff5400] bg-[#121b26]"
               : "text-slate-400 border-transparent hover:text-slate-200"
           }`}
         >
@@ -164,14 +164,14 @@ export default function BetSlip({
 
                       <div className="flex items-center justify-between pt-0.5">
                         <span className="text-[9px] text-slate-450 font-mono font-bold uppercase">Cotação</span>
-                        <span className="text-xs font-black text-yellow-500 font-mono bg-yellow-500/10 px-1.5 py-0.5 rounded border border-yellow-500/20">
+                        <span className="text-xs font-black text-[#ff5400] font-mono bg-[#ff5400]/10 px-1.5 py-0.5 rounded border border-[#ff5400]/20">
                           @{option.odds.toFixed(2)}
                         </span>
                       </div>
 
                       {/* Stake input box */}
                       <div className="pt-1 space-y-1">
-                        <div className="relative rounded border border-slate-800 flex items-center bg-[#1a1d23]">
+                        <div className="relative rounded border border-slate-800 flex items-center bg-[#121b26]">
                           <span className="pl-2 text-xs font-mono text-slate-400 font-bold">R$</span>
                           <input
                             type="text"
@@ -188,7 +188,7 @@ export default function BetSlip({
                             <button
                               key={amt}
                               onClick={() => applyPreset(marketId, amt)}
-                              className="text-[9px] font-mono text-slate-300 font-bold bg-slate-800 hover:bg-slate-750 px-2 py-0.5 rounded border border-slate-700 transition"
+                              className="text-[9px] font-mono text-slate-300 font-bold bg-[#18222d] hover:bg-slate-755 px-2 py-0.5 rounded border border-slate-750 transition"
                             >
                               +{amt}
                             </button>
@@ -204,7 +204,7 @@ export default function BetSlip({
                               const rem = Math.max(0, balance - otherStakesSum);
                               setStakes((prev) => ({ ...prev, [marketId]: rem.toFixed(2) }));
                             }}
-                            className="text-[9px] font-mono text-yellow-500 font-black bg-yellow-500/10 hover:bg-yellow-500/20 px-2 py-0.5 rounded border border-yellow-500/20 transition ml-auto"
+                            className="text-[9px] font-mono text-[#ff5400] font-black bg-[#ff5400]/10 hover:bg-[#ff5400]/20 px-2 py-0.5 rounded border border-[#ff5400]/20 transition ml-auto"
                           >
                             MÁX
                           </button>
@@ -214,7 +214,7 @@ export default function BetSlip({
                       {/* Possible payout indicator */}
                       <div className="flex justify-between items-center text-[10px] pt-1.5 border-t border-slate-800/60 font-mono">
                         <span className="text-slate-500 uppercase font-bold leading-none">Retorno Máximo</span>
-                        <span className="font-black text-yellow-550">R$ {possiblePayout.toFixed(2)}</span>
+                        <span className="font-black text-[#ff5400]">R$ {possiblePayout.toFixed(2)}</span>
                       </div>
                     </div>
                   );
@@ -238,7 +238,7 @@ export default function BetSlip({
                 </div>
               )}
               {successMessage && (
-                <div className="p-2 text-[11px] font-black text-yellow-500 bg-yellow-500/10 border border-yellow-500/20 rounded flex items-center gap-1.5 leading-snug">
+                <div className="p-2 text-[11px] font-black text-[#ff5400] bg-[#ff5400]/10 border border-[#ff5400]/20 rounded flex items-center gap-1.5 leading-snug">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   {successMessage}
                 </div>
@@ -248,7 +248,7 @@ export default function BetSlip({
               {hasSelections && (
                 <button
                   onClick={handlePlaceBetsSubmit}
-                  className="w-full py-2.5 bg-yellow-500 hover:bg-yellow-400 text-[#0b0e11] rounded font-black font-mono text-xs uppercase tracking-wider shadow-lg shadow-yellow-500/25 transition active:scale-95"
+                  className="w-full py-3 bg-[#ff5400] hover:bg-[#ff6a1a] text-white rounded font-black font-mono text-xs uppercase tracking-wider shadow-lg shadow-[#ff5400]/20 transition active:scale-95 cursor-pointer"
                 >
                   Registrar {selectionKeys.length === 1 ? "Aposta" : "Apostas de Cabra"}
                 </button>
@@ -286,12 +286,12 @@ export default function BetSlip({
                       bet.status === "Pendente"
                         ? "bg-[#0b0e11] border-slate-800"
                         : bet.status === "Ganhou"
-                        ? "bg-yellow-500/5 border-yellow-500/15 text-yellow-500"
+                        ? "bg-[#ff5400]/5 border-[#ff5400]/15 text-[#ff5400]"
                         : "bg-red-500/5 border-red-500/15 text-red-500"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[9px] text-slate-500 uppercase truncate max-w-[70%] font-bold">
+                      <span className="text-[9px] text-slate-500 uppercase truncate max-w-[70%] font-bold font-sans">
                         {bet.marketTitle}
                       </span>
                       <span
@@ -299,7 +299,7 @@ export default function BetSlip({
                           bet.status === "Pendente"
                             ? "bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse"
                             : bet.status === "Ganhou"
-                            ? "bg-yellow-500/10 text-yellow-500 border border-yellow-500/20"
+                            ? "bg-[#ff5400]/10 text-[#ff5400] border border-[#ff5400]/20"
                             : "bg-red-500/10 text-red-500 border border-red-500/20"
                         }`}
                       >
@@ -308,7 +308,7 @@ export default function BetSlip({
                     </div>
 
                     <div className="text-[11px] font-bold text-white leading-tight">
-                      Palpite: <span className="text-yellow-500 font-extrabold">{bet.optionLabel}</span>
+                      Palpite: <span className="text-[#ff5400] font-extrabold">{bet.optionLabel}</span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-850 text-[9px] text-slate-450">
@@ -327,7 +327,7 @@ export default function BetSlip({
                         <span
                           className={`font-black ${
                             bet.status === "Ganhou"
-                              ? "text-yellow-500 text-[11px]"
+                              ? "text-[#ff5400] text-[11px]"
                               : bet.status === "Perdeu"
                               ? "text-slate-650 line-through"
                               : "text-slate-300"
@@ -358,14 +358,14 @@ export default function BetSlip({
 
             {/* Quick simulation helper if pending bets exist */}
             {activeBets.some(b => b.status === "Pendente") && (
-              <div className="bg-gradient-to-r from-yellow-500/10 to-yellow-550/5 border border-yellow-500/20 p-2.5 rounded mt-auto">
-                <span className="text-[9px] font-black text-yellow-500 block mb-1 font-mono uppercase">⚠ Palpites Pendentes Ativos!</span>
+              <div className="bg-gradient-to-r from-[#ff5400]/5 to-[#ff5400]/10 border border-[#ff5400]/20 p-2.5 rounded mt-auto">
+                <span className="text-[9px] font-black text-[#ff5400] block mb-1 font-mono uppercase">⚠ Palpites Pendentes Ativos!</span>
                 <p className="text-[9px] text-slate-400 leading-tight mb-2 font-mono">
                   Deseja descobrir o resultado final? Inicie o simulador da Provona para resolver suas apostas.
                 </p>
                 <button
                   onClick={onOpenSimulation}
-                  className="w-full py-1.5 bg-yellow-500 hover:bg-yellow-400 text-black font-black font-mono text-[9px] uppercase rounded flex items-center justify-center gap-1"
+                  className="w-full py-2 bg-[#ff5400] hover:bg-[#ff6a1a] text-white font-black font-mono text-[9px] uppercase rounded flex items-center justify-center gap-1 cursor-pointer transition"
                 >
                   <PlaySquare className="h-3.5 w-3.5" /> Começar Simulador da Prova
                 </button>
