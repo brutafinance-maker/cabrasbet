@@ -1,0 +1,6 @@
+{
+  "name": "Os CabrasBet",
+  "description": "Sua casa de apostas favorita para o Desafio do Século: Iguinho do Job 69 x Nicolau Galalau.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
